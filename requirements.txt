@@ -1,3 +1,4 @@
-discord.py
-flask
-pytz
+# TarakBot 의존성 패키지
+discord.py>=2.3.2
+python-dotenv
+aiofiles

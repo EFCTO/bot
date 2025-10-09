@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 환경변수 및 설정
+.env
+*.env
+
+# 로그 파일
+*.log
+logs/
+
+# 데이터 파일 (선택적으로 제외)
+data.json
+
+# IDE 설정
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS 생성 파일
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Virtual Environment
+venv/
+.venv/
+env/
+.env/
+
+# Node.js (만약 웹 인터페이스 등을 추가할 경우)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Discord Bot 특정
+bot_token.txt
+config_local.py
+
+# 백업 파일
+*.bak
+*.backup
+*~
