@@ -17,10 +17,24 @@ logger = logging.getLogger(__name__)
 class DataManager:
     """데이터 관리 클래스"""
     
+    _instance: Optional["DataManager"] = None
+    
+    def __new__(cls):
+        """싱글톤 인스턴스 생성"""
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance._initialized = False
+        return cls._instance
+
     def __init__(self):
+        # 이미 초기화된 경우 재실행 방지
+        if getattr(self, "_initialized", False):
+            return
+        
         self.data: Dict[str, Any] = {}
         self._save_lock = asyncio.Lock()
         self.load_data()
+        self._initialized = True
     
     def load_data(self) -> None:
         """데이터 파일 로드"""
