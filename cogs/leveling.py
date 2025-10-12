@@ -65,21 +65,26 @@ class Leveling(commands.Cog):
         """XP 추가 및 레벨업 처리"""
         data = await self.data_manager.get_data()
         ensure_user(user_id, data)
+        user_data = data["users"][user_id]
         
-        # XP 추가 (음수 허용하되 최종 XP는 0 이상)
-        data["users"][user_id]["xp"] += amount
-        if data["users"][user_id]["xp"] < 0:
-            data["users"][user_id]["xp"] = 0
-            
+        # XP 누적 (음수 입력 시 0 이하로 내려가지 않도록 보정)
+        user_data["xp"] += amount
+        if user_data["xp"] < 0:
+            user_data["xp"] = 0
+        
+        # 주간 XP는 양수 보상만 누적
+        if amount > 0:
+            user_data["weekly_xp"] = user_data.get("weekly_xp", 0) + amount
+        
         # XP 히스토리 기록
         await self.append_xp_history(user_id, amount)
         
         leveled_up = False
         # 레벨업 체크
-        while data["users"][user_id]["xp"] >= self.calculate_next_xp_for_level(data["users"][user_id]["level"]):
-            needed_xp = self.calculate_next_xp_for_level(data["users"][user_id]["level"])
-            data["users"][user_id]["xp"] -= needed_xp
-            data["users"][user_id]["level"] += 1
+        while user_data["xp"] >= self.calculate_next_xp_for_level(user_data["level"]):
+            needed_xp = self.calculate_next_xp_for_level(user_data["level"])
+            user_data["xp"] -= needed_xp
+            user_data["level"] += 1
             leveled_up = True
         
         await self.data_manager.save_data()
@@ -95,20 +100,29 @@ class Leveling(commands.Cog):
     async def append_xp_history(self, user_id: str, amount: int):
         """XP 히스토리 기록"""
         data = await self.data_manager.get_data()
+        ensure_user(user_id, data)
         
         if "xp_history" not in data:
             data["xp_history"] = {}
         if user_id not in data["xp_history"]:
             data["xp_history"][user_id] = []
-            
+        
         # 한국 시간으로 기록
         kst = timezone(timedelta(hours=9))
         now = datetime.now(kst).strftime("%Y-%m-%d %H:%M:%S")
-        data["xp_history"][user_id].append({"amount": amount, "time": now})
+        entry = {"amount": amount, "time": now}
+        data["xp_history"][user_id].append(entry)
         
         # 히스토리 제한 (최대 2000개)
         if len(data["xp_history"][user_id]) > 2000:
             data["xp_history"][user_id] = data["xp_history"][user_id][-2000:]
+        
+        # 사용자 개별 히스토리에도 반영
+        user_history = data["users"][user_id].setdefault("xp_history", [])
+        user_history.append(entry)
+        limit = getattr(Config, "XP_HISTORY_LIMIT", 2000)
+        if len(user_history) > limit:
+            data["users"][user_id]["xp_history"] = user_history[-limit:]
 
     @commands.Cog.listener()
     async def on_message(self, message):
@@ -131,10 +145,6 @@ class Leveling(commands.Cog):
         # 쿨다운 업데이트
         self.cooldowns[uid] = now
         
-        # 주간 XP 업데이트
-        data = await self.data_manager.get_data()
-        ensure_user(uid, data)
-        data["users"][uid]["weekly_xp"] = data["users"][uid].get("weekly_xp", 0) + xp_gain
         
         # 레벨업 알림
         if leveled_up:
