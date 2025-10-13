@@ -1,0 +1,33 @@
+name: Feature request
+description: 기능 제안
+title: "[Feat]: "
+labels: ["enhancement"]
+assignees: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 해결하고 싶은 문제
+      placeholder: 지금 무엇이 불편/부족한가요?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 제안하는 해결/기능
+      placeholder: 제안 기능 설명, 기대 효과
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 시도했거나 고려한 대안
+      placeholder: 다른 접근/툴/라이브러리 등
+
+  - type: input
+    id: related
+    attributes:
+      label: 관련 이슈/PR 링크
+      placeholder: 예) #123, #456
