@@ -1,0 +1,37 @@
+name: Bug report
+description: 버그 리포트
+title: "[Bug]: "
+labels: ["bug", "triage"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        문제 제보 감사합니다! 아래 항목을 가능한 한 자세히 작성해주세요.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 무엇이 일어났나요?
+      description: 재현 방법과 기대한 동작도 함께 적어주세요.
+      placeholder: 예) 1) 설정에서 A를 켬 2) B 버튼 클릭 3) 에러 발생...
+    validations:
+      required: true
+
+
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 관련 로그/스크린샷
+      description: 코드블록으로 자동 포맷팅됩니다.
+      render: shell
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 체크리스트
+      options:
+        - label: 기존 이슈를 검색해봤습니다.
+          required: true
+        - label: 재현 가능한 최소 예제를 제공합니다(가능시).
