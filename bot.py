@@ -29,6 +29,14 @@ logger = logging.getLogger(__name__)
 
 
 
+def deployment_prefix(bot, message):
+    # Only this command gains the ! prefix on this legacy fork.
+    token = message.content.split(maxsplit=1)
+    if token and token[0].casefold() == "!deploy_dash":
+        return "!"
+    return BOT_PREFIX
+
+
 class TarakBot(commands.Bot):
     """TarakBot 메인 클래스"""
     
@@ -39,7 +47,7 @@ class TarakBot(commands.Bot):
         intents.message_content = True
         
         super().__init__(
-            command_prefix=BOT_PREFIX,
+            command_prefix=deployment_prefix,
             intents=intents,
             help_command=None,
             case_insensitive=True
@@ -75,7 +83,8 @@ class TarakBot(commands.Bot):
             "cogs.treasure",
             "cogs.battle",
             "cogs.warnings",
-            "cogs.events"
+            "cogs.events",
+            "cogs.wiki_deploy"
         ]
         
         for cog in cogs:

@@ -3,11 +3,15 @@ on:
   pull_request:
     paths:
       - 'wiki/**'
+      - 'cogs/wiki_deploy.py'
+      - 'bot.py'
       - '.github/workflows/wiki-ci.yml'
   push:
     branches: [main]
     paths:
       - 'wiki/**'
+      - 'cogs/wiki_deploy.py'
+      - 'bot.py'
       - '.github/workflows/wiki-ci.yml'
 permissions:
   contents: read
@@ -22,6 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: bash -n wiki/deploy/deploy.sh
-      - run: python -m pip install -r wiki/requirements.txt
-      - run: python -m unittest wiki.test_server -v
+      - run: |
+          bash -n wiki/deploy/deploy.sh
+          bash -n wiki/deploy/remote/install.sh
+          bash -n wiki/deploy/remote/worker.sh
+      - run: python -m pip install -r wiki/requirements.txt 'discord.py>=2.3.2,<3'
+      - run: python -m unittest wiki.test_server wiki.test_deploy_command -v
