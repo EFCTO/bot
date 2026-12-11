@@ -61,7 +61,7 @@ as_builder bash -c 'cd "$1" && .venv/bin/python -B -m unittest wiki.test_server 
 printf '%s\n' "$commit" > "$release/REVISION"
 # Runtime service cannot modify its executable code or dependency environment.
 chown -Rh root:root "$release"
-chmod -R go-w "$release"
+chmod -R a+rX,go-w "$release"
 
 if [[ ! -e "$unit" ]]; then
     install -m 0644 "$release/wiki/deploy/tarak-wiki.service" "$unit"
