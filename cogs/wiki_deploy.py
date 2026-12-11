@@ -45,6 +45,7 @@ class WikiDeploy(commands.Cog):
                     stdout=asyncio.subprocess.DEVNULL,
                     stderr=asyncio.subprocess.DEVNULL,
                     cwd="/",
+                    env={"PATH": "/usr/bin:/bin", "LANG": "C"},
                 )
                 try:
                     code = await asyncio.wait_for(process.wait(), timeout=960)
