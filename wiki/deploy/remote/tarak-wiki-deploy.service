@@ -1,0 +1,15 @@
+[Unit]
+Description=Deploy Tarak Wiki from reviewed public main branch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=tarak-wiki-deploy
+Group=tarak-wiki-deploy
+WorkingDirectory=/opt/tarak-wiki/live
+Environment=HOME=/opt/tarak-wiki/live
+Environment=GIT_TERMINAL_PROMPT=0
+ExecStart=/usr/local/libexec/tarak-wiki-deploy-worker
+TimeoutStartSec=15min
+UMask=0022

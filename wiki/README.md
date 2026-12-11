@@ -6,8 +6,9 @@
 ## 로컬 실행 (레포지토리 루트에서)
 
 ```sh
-python -m pip install -r wiki/requirements.txt
-python -m wiki.server
+python -m venv .venv
+.venv/bin/python -m pip install -r wiki/requirements.txt
+.venv/bin/python -m wiki.server
 ```
 
 브라우저에서 http://127.0.0.1:8095/ 접속.
@@ -16,14 +17,14 @@ python -m wiki.server
 ## 테스트
 
 ```sh
-python -m unittest wiki.test_server -v
+.venv/bin/python -m unittest wiki.test_server -v
 ```
 
-## 운영 배포 전
+## 운영 배포
 
-- 운영 서버의 8095 포트 사용 여부를 확인하고 별도 서비스로 실행합니다.
-- 도메인 관리자가 wiki.tarakbot.xyz의 DNS 및 HTTPS 리버스 프록시를
-  127.0.0.1:8095에 연결해야 합니다. 이 커밋은 DNS/운영 서버를 변경하지 않습니다.
+[systemd 설치, 업데이트, DNS/HTTPS 설정](deploy/README.md)을 참조하세요.
+운영 서버에서 관리자의 승인을 얻어 독립 서비스로 배포합니다.
+
 - 기존 dash.tarakbot.xyz 설정은 그대로 유지합니다.
 - 공개 문서와 공개 정적 리소스만 구현되어 있습니다.
 - Discord OAuth2, 계정/역할별 문서 접근 제어 및 !website_developer 명령은
