@@ -1,0 +1,7 @@
+# Fragment for a locally managed Cloudflare Tunnel.
+# Merge this rule into the EXISTING ingress list before the catch-all.
+# Do not replace the existing tunnel config, tunnel ID or dashboard rules.
+ingress:
+  - hostname: wiki.tarakbot.xyz
+    service: http://127.0.0.1:8095
+  - service: http_status:404
